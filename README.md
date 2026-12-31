@@ -63,6 +63,33 @@ Include `@rameshbhandari/ad-bs-datepicker-js/themes/default.css` (and `dark.css`
 | `className`, `panelClass`, `fontSize` | none | styling hooks |
 | `onChange` | none | user changes only |
 
+## Forms: `name` and `id`
+
+Set `name` and `id` on your own `<input>`. The picker keeps them, so there are no options for them.
+
+A form submits the text shown in the input, which on a Nepali calendar is the BS date. To send the AD date, copy it into a hidden field:
+
+```html
+<form>
+  <input id="dob" name="dob_display">
+  <input type="hidden" id="dob_ad" name="dob">
+  <button>Save</button>
+</form>
+```
+
+```js
+import { DatePicker } from '@rameshbhandari/ad-bs-datepicker-js';
+
+new DatePicker(document.querySelector('#dob'), {
+  calendarType: 'nepali',
+  onChange: (value) => { document.querySelector('#dob_ad').value = value?.ad ?? ''; },
+});
+```
+
+`onChange` runs only for user changes, so if you pass `value` or call `setValue`, set the hidden field yourself.
+
+For a range, give each input its own `name` and pass the second one as `endInput`. With a single input, both dates are submitted as one `start – end` string.
+
 ## Numbers in words
 
 ```js
