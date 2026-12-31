@@ -1,0 +1,13 @@
+/* Load after default.css and pass { theme: 'dark' }. */
+.rb-dp-panel.rb-dp-dark {
+  --rb-dp-bg: #1f2430;
+  --rb-dp-text: #e6e9ef;
+  --rb-dp-muted: #8f98aa;
+  --rb-dp-border: #353c4d;
+  --rb-dp-hover: #2b3242;
+  --rb-dp-accent: #6ea8fe;
+  --rb-dp-accent-text: #10141d;
+  --rb-dp-range: #2d3f61;
+}
+/* Add className: 'rb-dp-dark' to darken the input field too. */
+.rb-dp-field.rb-dp-dark { background: #1f2430; color: #e6e9ef; border-color: #353c4d; }

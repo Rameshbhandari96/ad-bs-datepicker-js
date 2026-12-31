@@ -1,0 +1,87 @@
+.rb-dp-panel {
+  --rb-dp-bg: #fff;
+  --rb-dp-text: #1f2933;
+  --rb-dp-muted: #7b8794;
+  --rb-dp-border: #d9e2ec;
+  --rb-dp-hover: #f0f4f8;
+  --rb-dp-accent: #1d64d8;
+  --rb-dp-accent-text: #fff;
+  --rb-dp-range: #dbe8fd;
+
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 326px;
+  padding: 8px;
+  background: var(--rb-dp-bg);
+  color: var(--rb-dp-text);
+  border: 1px solid var(--rb-dp-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  font: 14px/1.3 system-ui, sans-serif;
+}
+.rb-dp-panel button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rb-dp-panel button:hover:not(:disabled, .rb-dp-selected, .rb-dp-disabled) { background: var(--rb-dp-hover); }
+.rb-dp-panel :focus-visible { outline: 2px solid var(--rb-dp-accent); outline-offset: -2px; }
+.rb-dp-panel button:disabled { opacity: 0.4; cursor: default; }
+
+.rb-dp-header { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; }
+.rb-dp-title { display: flex; flex: 1; align-items: center; min-width: 0; font-size: 16px; font-weight: 600; }
+.rb-dp-panel .rb-dp-title button { padding: 2px 3px; }
+.rb-dp-subtitle { margin-left: auto; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.rb-dp-panel .rb-dp-nav { width: 28px; height: 32px; padding: 0; font-size: 20px; }
+
+.rb-dp-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+.rb-dp-weekday { text-align: center; font-size: 13px; font-weight: 600; color: var(--rb-dp-muted); padding: 3px 0; background: var(--rb-dp-hover); }
+/* This calendar's date sits top left, the other calendar's bottom right. */
+.rb-dp-panel .rb-dp-day { display: flex; flex-direction: column; justify-content: space-between; height: 42px; padding: 3px 6px; line-height: 1.2; }
+.rb-dp-day span { align-self: flex-start; font-size: 15px; }
+.rb-dp-day small { align-self: flex-end; font-size: 10px; color: var(--rb-dp-muted); }
+/* A single calendar has one number, so it is centred. */
+.rb-dp-day span:only-child { align-self: center; margin: auto 0; }
+.rb-dp-panel .rb-dp-today { box-shadow: inset 0 0 0 1px var(--rb-dp-accent); font-weight: 700; }
+.rb-dp-panel .rb-dp-in-range { background: var(--rb-dp-range); border-radius: 0; }
+.rb-dp-panel .rb-dp-selected { background: var(--rb-dp-accent); color: var(--rb-dp-accent-text); }
+.rb-dp-selected small { color: inherit; }
+.rb-dp-panel .rb-dp-disabled { opacity: 0.35; cursor: not-allowed; }
+
+.rb-dp-months, .rb-dp-years { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.rb-dp-years { position: relative; max-height: 272px; overflow-y: auto; }
+.rb-dp-months button, .rb-dp-years button { padding: 10px 0; }
+
+.rb-dp-time { display: flex; align-items: center; justify-content: center; gap: 4px; padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--rb-dp-border); }
+.rb-dp-time-field { display: flex; flex-direction: column; align-items: center; }
+.rb-dp-time-input { width: 36px; text-align: center; font: inherit; color: inherit; background: var(--rb-dp-bg); border: 1px solid var(--rb-dp-border); border-radius: 6px; padding: 3px 0; }
+.rb-dp-panel .rb-dp-spin { font-size: 9px; color: var(--rb-dp-muted); padding: 2px 10px; }
+.rb-dp-panel .rb-dp-period { border: 1px solid var(--rb-dp-border); padding: 3px 8px; margin-left: 4px; }
+
+.rb-dp-footer { display: flex; margin-top: 8px; }
+.rb-dp-panel .rb-dp-footer button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 4px 10px; font-size: 16px; border: 1px solid var(--rb-dp-border); }
+.rb-dp-panel .rb-dp-footer button:not(.rb-dp-primary) { background: var(--rb-dp-hover); }
+.rb-dp-panel .rb-dp-footer button.rb-dp-primary { background: var(--rb-dp-accent); border-color: var(--rb-dp-accent); color: var(--rb-dp-accent-text); }
+.rb-dp-panel .rb-dp-footer button:hover:not(:disabled) { filter: brightness(0.95); }
+.rb-dp-panel .rb-dp-footer button.rb-dp-primary:focus-visible { outline-color: var(--rb-dp-text); }
+
+/* Input field with icon */
+.rb-dp-field { display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: 100%; padding: 0 10px; border: 1px solid #d9e2ec; border-radius: 6px; background: #fff; color: #1f2933; }
+.rb-dp-field:focus-within { border-color: #1d64d8; box-shadow: 0 0 0 1px #1d64d8; }
+.rb-dp-field input { flex: 1; min-width: 0; width: 100%; padding: 9px 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+.rb-dp-icon { display: flex; flex: none; color: #9d99a3; cursor: pointer; }
+.rb-dp-separator { color: #9d99a3; }
+
+/* Several months, presets and inline mode */
+.rb-dp-panel { width: max-content; max-width: calc(100vw - 8px); max-height: calc(100vh - 8px); overflow: auto; }
+.rb-dp-calendar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.rb-dp-month { width: min(308px, calc(100vw - 26px)); }
+.rb-dp-presets { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; width: 0; min-width: 100%; }
+.rb-dp-panel .rb-dp-presets button { padding: 3px 8px; border: 1px solid var(--rb-dp-border); font-size: 12px; }
+.rb-dp-panel .rb-dp-active { outline: 2px solid var(--rb-dp-accent); outline-offset: -2px; }
+.rb-dp-panel .rb-dp-footer { gap: 12px; }
+.rb-dp-panel.rb-dp-inline { position: static; display: inline-block; width: max-content; max-width: 100%; max-height: none; box-shadow: none; }

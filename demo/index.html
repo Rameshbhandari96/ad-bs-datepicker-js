@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nepali Datepicker for JavaScript | BS/AD Calendar & Date Range</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/themes/default.css">
+  <link rel="stylesheet" href="../src/themes/dark.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">RB Datepicker</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#install">Installation</a>
+        <a href="#features">Features</a>
+        <a href="#examples">Examples</a>
+        <a href="#words">Number to words</a>
+        <a href="#options" id="api-link">API</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="button theme-toggle" id="theme-toggle" aria-label="Use dark theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <h1><span class="accent">Nepali</span> datepicker for JavaScript</h1>
+        <p class="lede">Pick dates in Bikram Sambat (BS) or English (AD). No framework, no dependencies.</p>
+        <ul class="chips">
+          <li class="amber">Date &amp; time</li>
+          <li class="green">Date ranges</li>
+          <li class="pink">Devanagari</li>
+        </ul>
+        <div class="hero-buttons">
+          <a class="button light" href="#install">Get started</a>
+          <a class="button ghost" href="#examples">View examples</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-picker">
+          <div id="hero-calendar"></div>
+          <p class="value-line">Selected <code id="hero-value">—</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="section-heading"><h2>Installation</h2></div>
+      <div class="install-box">
+        <p class="install-note">Install with <code>npm install @rameshbhandari/ad-bs-datepicker-js</code>, or copy the <code>src</code> folder into your project.</p>
+        <div class="usage">
+          <div><h3>1. Add the styles</h3><pre class="code-block" tabindex="0"><code>&lt;link rel="stylesheet" href="./src/themes/default.css"&gt;
+&lt;input id="date" placeholder="yyyy-MM-dd"&gt;</code></pre></div>
+          <div><h3>2. Create a picker</h3><pre class="code-block" tabindex="0"><code>&lt;script type="module"&gt;
+  import { DatePicker } from './src/index.js';
+
+  new DatePicker(document.querySelector('#date'), {
+    mode: 'BS',
+    onChange: (value) =&gt; console.log(value)
+  });
+&lt;/script&gt;</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-heading"><h2>Features</h2></div>
+      <div class="feature-grid" id="feature-grid"></div>
+    </section>
+
+    <section id="examples" class="section">
+      <div class="section-heading">
+        <h2>Examples</h2>
+        <label class="search-wrap">
+          <input id="search" type="search" placeholder="Search examples" aria-label="Search examples">
+          <kbd>Ctrl K</kbd>
+        </label>
+      </div>
+      <div class="settings-bar">
+        <div class="setting">
+          <span>Display</span>
+          <div class="segmented" role="group" aria-label="Picker display mode" data-setting="mode">
+            <button type="button" data-value="input" class="active" aria-pressed="true">Input</button>
+            <button type="button" data-value="inline" aria-pressed="false">Inline</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span>Keyboard</span>
+          <div class="segmented" role="group" aria-label="Keyboard mode" data-setting="keyboardMode">
+            <button type="button" data-value="selection" class="active" aria-pressed="true">Selection</button>
+            <button type="button" data-value="calendar" aria-pressed="false">Calendar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-grid" id="example-grid"></div>
+      <p class="empty-state" id="empty" hidden>No examples found.</p>
+    </section>
+
+    <section id="words" class="section">
+      <div class="section-heading"><h2>Number to words</h2></div>
+      <div class="words-box">
+        <div class="words-controls">
+          <label>Amount<input id="words-input" inputmode="decimal" value="12500000" autocomplete="off"></label>
+          <label>System<select id="words-system">
+            <option value="nepali">Lakh, crore, arab</option>
+            <option value="international">Million, billion</option>
+          </select></label>
+          <label>Language<select id="words-language">
+            <option value="nepali">नेपाली</option>
+            <option value="english">English</option>
+          </select></label>
+          <label class="words-check"><input id="words-currency" type="checkbox" checked>रुपैयाँ / पैसा</label>
+          <label class="words-check"><input id="words-only" type="checkbox">मात्र / only</label>
+        </div>
+        <output id="words-output" class="words-output" for="words-input"></output>
+        <details class="code-panel">
+          <summary>Code</summary>
+          <textarea id="words-code" class="code-block code-editor" spellcheck="false" aria-label="Code for Number to words"></textarea>
+          <div class="code-actions">
+            <span class="code-status" id="words-status" role="status"></span>
+            <button type="button" class="button" id="words-reset">Reset</button>
+            <button type="button" class="button primary" id="words-apply">Apply</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="options" class="section">
+      <div class="options-panel">
+        <button type="button" class="options-toggle" id="options-toggle" aria-expanded="false">
+          <span>API reference</span><span aria-hidden="true">+</span>
+        </button>
+        <div class="options-body" id="options-body" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>RB Datepicker</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../dist/ad-bs-datepicker-js.min.js"></script>
+  <script src="demo-docs.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

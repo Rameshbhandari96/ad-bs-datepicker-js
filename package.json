@@ -1,0 +1,70 @@
+{
+  "name": "@rameshbhandari/ad-bs-datepicker-js",
+  "version": "0.1.0",
+  "description": "Framework-free Nepali (BS) and English (AD) date, datetime and date range picker.",
+  "keywords": [
+    "nepali",
+    "datepicker",
+    "bikram-sambat",
+    "bs",
+    "ad",
+    "date-range",
+    "datetime",
+    "javascript",
+    "nepali-datepicker",
+    "nepali-calendar",
+    "ad-bs",
+    "vanilla-js",
+    "number-to-words"
+  ],
+  "license": "MIT",
+  "author": "Ramesh Bhandari",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rameshbhandari96/ad-bs-datepicker-js.git"
+  },
+  "homepage": "https://github.com/Rameshbhandari96/ad-bs-datepicker-js#readme",
+  "bugs": {
+    "url": "https://github.com/Rameshbhandari96/ad-bs-datepicker-js/issues"
+  },
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "sideEffects": [
+    "*.css",
+    "./dist/*"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./themes/default.css": "./src/themes/default.css",
+    "./themes/dark.css": "./src/themes/dark.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "jsdelivr": "./dist/ad-bs-datepicker-js.min.js",
+  "unpkg": "./dist/ad-bs-datepicker-js.min.js",
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prestart": "npm run build",
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
